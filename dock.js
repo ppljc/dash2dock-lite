@@ -1572,7 +1572,10 @@ export let Dock = GObject.registerClass(
         this._needsLayout = true;
       }
 
-      this._snapToContainerEdge(this, this.dash, true);
+      // GNOME 51: reading off-stage Dash size queries preferred-size theme nodes and logs St-CRITICAL
+      if (typeof this.dash?.get_stage !== 'function' || this.dash.get_stage()) {
+        this._snapToContainerEdge(this, this.dash, true);
+      }
 
       // if (caller) {
       //   console.log(`animation triggered by ${caller}`);
